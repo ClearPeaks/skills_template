@@ -57,12 +57,13 @@ Here is a decomposed **ETL skill example**:
 ## General Structure
 
 ```
-skills/
-└── my-skill/
-    ├── SKILL.md             # Required: Core instructions and metadata.
-    ├── scripts/             # Optional: Local executable code or logic wrappers.
-    ├── references/          # Optional: Technical documentation and context.
-    └── assets/              # Optional: Templates (e.g., README structures) and resources.
+.agents/
+    └── skills/
+        └── my-skill/
+            ├── SKILL.md             # Required: Core instructions and metadata.
+            ├── scripts/             # Optional: Local executable code or logic wrappers.
+            ├── references/          # Optional: Technical documentation and context.
+            └── assets/              # Optional: Templates (e.g., README structures) and resources.
 ```
 
 ### YAML file or headers
@@ -74,26 +75,28 @@ To ensure that agents can discover and trigger skills correctly, metadata (skill
     ---
     name: readme-generator
     description: A skill for creating standardized project READMEs.
-    use_when: "I need to initialize a project", "generate a readme"
     ---
     # Instructions
     1. Access the /assets folder...
     ```
 
-- **OpenAI Codex**: The metadata resides in a separate folder and file `agents/openai.yaml`.
+- **OpenAI Codex**: The name and description also resides in the SKILL.md file. Optional metadata like dependencies, policy or interface can be provided in a separate folder and file `agents/openai.yaml`.
 
     ```
-    skills/
-    └── my-skill/
-        ├── SKILL.md             # Required: YAML Metadata + Skill Instructions.
-        ├── scripts/             # Optional: Local executable logic.
-        ├── references/          # Optional: Background context/docs.
-        ├── assets/              # Optional: Templates and resources.
-        └── agents/              
-            └── openai.yaml      # Optional: OpenAI-specific UI and Tool config.
+    .agents/
+        └── skills/
+            └── my-skill/
+                ├── SKILL.md             # Required: YAML Metadata + Skill Instructions.
+                ├── scripts/             # Optional: Local executable logic.
+                ├── references/          # Optional: Background context/docs.
+                ├── assets/              # Optional: Templates and resources.
+                └── agents/              
+                    └── openai.yaml      # Optional: OpenAI-specific UI and Tool config.
     ```
 
 ## Provider documentation
+
+Please check the specific provider's documentation for exact additional YAML fields.
 
 - [**OpenAI Codex Skills**](https://developers.openai.com/codex/skills/)
 

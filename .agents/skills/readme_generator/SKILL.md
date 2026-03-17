@@ -20,9 +20,10 @@ Use the bundled files intentionally:
 4. Extract setup and run commands from package manifests, Makefiles, Docker files, task runners, CI files, or existing docs.
 5. Extract required secrets and environment variables from `.env.example`, config files, settings modules, deployment files, and secret-loading utilities.
 6. Identify endpoints only when the repository actually exposes callable routes, handlers, controllers, RPC methods, or function triggers.
-7. Fill every template section with repository-specific content, or explicitly state that a section is not applicable.
-8. Run `scripts/check_readme_sections.py <path-to-generated-readme>` after drafting.
-9. Fix every missing section reported by the validator before returning the README.
+7. Treat any existing `README*` files as source material only; do not modify, overwrite, or replace them.
+8. Fill every template section with repository-specific content in a new Markdown file, or explicitly state that a section is not applicable.
+9. Run `scripts/check_readme_sections.py <path-to-generated-readme>` after drafting.
+10. Fix every missing section reported by the validator before returning the README.
 
 ## Section Guidance
 
@@ -74,6 +75,7 @@ Capture important warnings, runtime behaviors, deployment caveats, destructive w
 - Prefer facts that can be traced to the repository.
 - Preserve uncertainty honestly when the repo is incomplete or ambiguous.
 - Keep headings aligned to the template unless the user explicitly asks for a different format.
+- Never modify an existing `README.md` or other `README*` file in the repository.
 
 ## Minimum Inspection Targets
 
@@ -88,6 +90,7 @@ Check the most relevant files that exist in the repository:
 ## Output Rules
 
 - Produce a complete Markdown README using the template in `assets/readme-template.md`.
+- Always write the result to a new file rather than modifying an existing `README*` file.
 - Replace placeholders with repository-specific content.
 - Omit filler phrases like `[content]`.
 - If information is unavailable, say `Not clearly documented in the repository.` and move on.
