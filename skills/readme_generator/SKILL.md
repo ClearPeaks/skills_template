@@ -1,5 +1,5 @@
 ---
-name: readme-generator
+name: readme_generator
 description: Generate structured README files from existing software repositories. Use when Codex is asked to create, rewrite, standardize, or improve a project README by inspecting the codebase, configuration, scripts, endpoints, setup steps, environment variables, or operational behavior. Also use when the user wants a README that follows the bundled template or wants an existing README normalized into a consistent house format.
 ---
 
