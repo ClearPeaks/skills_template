@@ -64,6 +64,7 @@ Here is a decomposed **ETL skill example**:
             ├── scripts/             # Optional: Local executable code or logic wrappers.
             ├── references/          # Optional: Technical documentation and context.
             └── assets/              # Optional: Templates (e.g., README structures) and resources.
+AGENTS.md                            # Optional: General intructions applied to the behaviour of the agents.
 ```
 
 ### YAML file or headers
@@ -92,7 +93,19 @@ To ensure that agents can discover and trigger skills correctly, metadata (skill
                 ├── assets/              # Optional: Templates and resources.
                 └── agents/              
                     └── openai.yaml      # Optional: OpenAI-specific UI and Tool config.
+    AGENTS.md                            # Optional: General intructions applied to the behaviour of the agents.
     ```
+
+## AGENTS.md
+
+`AGENTS.md` is used to add instructions for the general behavior of the agent in a repository.
+
+Unlike skills, which are meant for focused and repeatable workflows, `AGENTS.md` applies more broadly and can guide the agent during both skill execution and normal repository queries.
+
+In this repository, `AGENTS.md` also instructs the agent to use the specific Python interpreter intended for the project, whether that is managed through `uv` or a local virtual environment.
+
+This matters because the skills in this repository require script execution, so the agent should use the project environment instead of relying on a global Python installation.
+
 
 ## Provider documentation
 
